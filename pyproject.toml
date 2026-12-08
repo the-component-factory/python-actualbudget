@@ -1,0 +1,187 @@
+[project]
+name = "aioactualbudget"
+version = "0.1.0"
+description = "Asynchronous Python client for Actual Budget."
+authors = [{ name = "Joost Lekkerkerker", email = "joostlek@outlook.com" }]
+requires-python = ">=3.13,<4"
+readme = "README.md"
+license = "MIT"
+maintainers = [{ name = "Joost Lekkerkerker", email = "joostlek@outlook.com" }]
+keywords = [
+    "Actual Budget",
+    "actual",
+    "budget",
+    "finance",
+    "api",
+    "async",
+    "client",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Framework :: AsyncIO",
+    "Intended Audience :: Developers",
+    "Natural Language :: English",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "aiohttp>=3.0.0",
+    "yarl>=1.6.0",
+    "mashumaro>=3.11,<4",
+    "orjson>=3.9.0",
+    "cryptography>=42.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/the-component-factory/python-actualbudget"
+Repository = "https://github.com/the-component-factory/python-actualbudget"
+Documentation = "https://github.com/the-component-factory/python-actualbudget"
+"Bug Tracker" = "https://github.com/the-component-factory/python-actualbudget/issues"
+Changelog = "https://github.com/the-component-factory/python-actualbudget/releases"
+
+[dependency-groups]
+dev = [
+    "aiohttp<3.15",
+    "codespell==2.4.3",
+    "covdefaults==2.3.0",
+    "coverage[toml]==7.18.0",
+    "mypy==2.4.1",
+    "prek==0.6.0",
+    "pre-commit-hooks==6.0.0",
+    "pylint==4.1.5",
+    "pytest==9.2.0",
+    "pytest-asyncio==1.5.0",
+    "pytest-cov==7.1.0",
+    "ruff==0.17.6",
+    "safety==3.8.1",
+    "yamllint==1.38.0",
+    "syrupy==7.0.3",
+    "aiointercept==1.0.0",
+]
+
+[tool.uv]
+default-groups = "all"
+
+[tool.hatch.build.targets.sdist]
+include = ["src/aioactualbudget"]
+
+[tool.hatch.build.targets.wheel]
+include = ["src/aioactualbudget"]
+
+[tool.hatch.build.targets.wheel.sources]
+"src/aioactualbudget" = "aioactualbudget"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 50
+
+[tool.coverage.run]
+plugins = ["covdefaults"]
+source = ["aioactualbudget"]
+
+[tool.mypy]
+# Specify the target platform details in config, so your developers are
+# free to run mypy on Windows, Linux, or macOS and get consistent
+# results.
+platform = "linux"
+python_version = "3.13"
+
+# show error messages from unrelated files
+follow_imports = "normal"
+
+# suppress errors about unsatisfied imports
+ignore_missing_imports = true
+
+# be strict
+check_untyped_defs = true
+disallow_any_generics = true
+disallow_incomplete_defs = true
+disallow_subclassing_any = true
+disallow_untyped_calls = true
+disallow_untyped_decorators = true
+disallow_untyped_defs = true
+no_implicit_optional = true
+strict_optional = true
+warn_incomplete_stub = true
+warn_no_return = true
+warn_redundant_casts = true
+warn_return_any = true
+warn_unused_configs = true
+warn_unused_ignores = true
+
+[tool.pylint.MASTER]
+ignore = [
+  "tests",
+]
+extension-pkg-allow-list = ["orjson"]
+
+[tool.pylint.BASIC]
+good-names = [
+  "_",
+  "ex",
+  "fp",
+  "i",
+  "id",
+  "j",
+  "k",
+  "on",
+  "Run",
+  "T",
+]
+
+[tool.pylint.DESIGN]
+max-attributes = 8
+
+[tool.pylint."MESSAGES CONTROL"]
+disable = [
+  "duplicate-code",
+  "format",
+  "unsubscriptable-object",
+  "too-many-instance-attributes",
+  "wrong-import-order",
+  "too-many-arguments",
+  "too-many-positional-arguments",
+]
+
+[tool.pylint.SIMILARITIES]
+ignore-imports = true
+
+[tool.pylint.FORMAT]
+max-line-length = 88
+
+[tool.pytest.ini_options]
+addopts = "--cov"
+asyncio_mode = "auto"
+
+[tool.ruff.lint]
+ignore = [
+  "ANN401", # Opinioated warning on disallowing dynamically typed expressions
+  "COM812", # Conflicts with other rules
+  "CPY001", # This project doesn't use copyright headers
+  "D203", # Conflicts with other rules
+  "D213", # Conflicts with other rules
+  "D417", # False positives in some occasions
+  "ISC001", # Conflicts with other rules
+  "PLR0917", # Too many positional arguments, also disabled in pylint
+  "PLR2004", # Just annoying, not really useful
+]
+select = ["ALL"]
+
+[tool.ruff.lint.flake8-pytest-style]
+fixture-parentheses = false
+mark-parentheses = false
+
+[tool.ruff.lint.isort]
+known-first-party = ["aioactualbudget"]
+force-sort-within-sections = true
+split-on-trailing-comma = false
+combine-as-imports = true
+
+[tool.ruff.lint.mccabe]
+max-complexity = 25
