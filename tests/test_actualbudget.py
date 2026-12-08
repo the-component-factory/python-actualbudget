@@ -87,10 +87,12 @@ def sync_body(*messages: MessageEnvelope, merkle: str | None = None) -> bytes:
     return SyncResponse(list(messages), merkle).encode()
 
 
-def mock_files(responses: aiointercept, files: dict[str, Any] = FILES) -> None:
+def mock_files(responses: aiointercept, files: dict[str, Any] | None = None) -> None:
     """Mock the list of budget files."""
     responses.get(
-        f"{URL}/sync/list-user-files", body=orjson.dumps(files).decode(), repeat=True
+        f"{URL}/sync/list-user-files",
+        body=orjson.dumps(FILES if files is None else files).decode(),
+        repeat=True,
     )
 
 

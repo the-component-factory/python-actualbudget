@@ -240,7 +240,7 @@ async def test_apply_unknown_schema() -> None:
     )
     month = await budget.get_month(DECEMBER)
     assert month.accounts["checking"].name == "Checking"
-    connection = budget._connection
+    connection = budget._connection  # pylint: disable=protected-access
     assert connection.execute("SELECT value FROM new_table").fetchall() == [("new",)]
     assert connection.execute(
         "SELECT new_column FROM accounts WHERE id = 'checking'"
